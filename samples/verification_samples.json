@@ -1,0 +1,140 @@
+{
+  "disclaimer": "All verification samples are fictional demonstration scenarios for educational evaluation.",
+  "samples": [
+    {
+      "id": "ver-sample-1",
+      "module": "platform",
+      "label": "Sample 1 — Legitimate Listing & Matching Corporate Domain",
+      "badge": "Demonstration · Low Risk",
+      "description": "Recognized LinkedIn job posting with matching corporate domain and structured interview process.",
+      "platform": {
+        "source_platform": "linkedin",
+        "listing_url": "https://www.linkedin.com/jobs/view/3984120541",
+        "company_name": "Northstar Systems Inc.",
+        "job_title": "Junior Security Operations Analyst",
+        "recruiter_email": "priya.nair@northstarsystems.com",
+        "original_description": "Three-stage technical interview process via official corporate video call. No candidate fees.",
+        "received_offer": "Thank you for interviewing with Northstar Systems Inc. Your final panel interview is scheduled via Google Meet. Standard benefits apply; no upfront payment is ever requested."
+      },
+      "company": {
+        "claimed_company_name": "Northstar Systems Inc.",
+        "recruiter_email": "priya.nair@northstarsystems.com",
+        "official_website": "https://northstarsystems.com",
+        "company_cin": "",
+        "registration_manually_confirmed": false
+      },
+      "domain": {
+        "domain": "northstarsystems.com"
+      }
+    },
+    {
+      "id": "ver-sample-2",
+      "module": "platform",
+      "label": "Sample 2 — Recognized Naukri Domain + Suspicious WhatsApp Fee",
+      "badge": "Demonstration · High Risk",
+      "description": "Valid naukri.com listing URL paired with an off-platform WhatsApp offer demanding a registration fee.",
+      "platform": {
+        "source_platform": "naukri",
+        "listing_url": "https://www.naukri.com/job-listings-software-developer-apex-technologies-bengaluru-1-to-3-years-120825009412",
+        "company_name": "Apex Technologies Pvt. Ltd.",
+        "job_title": "Software Developer",
+        "recruiter_email": "apex.hr.desk@gmail.com",
+        "original_description": "3 rounds of technical and HR interviews in Bengaluru. Salary 4-6 LPA. Zero recruitment fee.",
+        "received_offer": "Hello from WhatsApp HR desk. You are selected without interview for Apex Technologies. Please pay a refundable registration fee of ₹3,000 via UPI within 12 hours to confirm your offer letter."
+      }
+    },
+    {
+      "id": "ver-sample-3",
+      "module": "platform",
+      "label": "Sample 3 — Fake Job Portal Lookalike Domain",
+      "badge": "Demonstration · Impersonation",
+      "description": "Deceptive subdomain/lookalike portal domain imitating Naukri (naukri.com.example.net).",
+      "platform": {
+        "source_platform": "naukri",
+        "listing_url": "http://naukri.com.example.net/jobs/verify-onboarding-88412",
+        "company_name": "Meridian Cloud Services",
+        "job_title": "Cloud Support Associate",
+        "recruiter_email": "hr@naukri-careers.example",
+        "original_description": "",
+        "received_offer": "Complete instant onboarding by sharing your passport scan and OTP verification code."
+      }
+    },
+    {
+      "id": "ver-sample-4",
+      "module": "company",
+      "label": "Sample 4 — Lookalike Recruiter Email Domain",
+      "badge": "Demonstration · Lookalike",
+      "description": "Recruiter domain (examp1e.com) visually resembles the confirmed official domain (example.com).",
+      "company": {
+        "claimed_company_name": "Example Technologies Pvt. Ltd.",
+        "recruiter_email": "talent.acquisition@examp1e.com",
+        "official_website": "https://www.example.com",
+        "company_cin": "U72900KA2019PTC123456",
+        "registration_manually_confirmed": false
+      },
+      "domain": {
+        "domain": "examp1e.com"
+      }
+    },
+    {
+      "id": "ver-sample-5",
+      "module": "compare",
+      "label": "Sample 5 — Cross-Source Discrepancy (4–6 LPA vs 15 LPA + Fee)",
+      "badge": "Demonstration · Mismatch",
+      "description": "Original listing advertises 4–6 LPA with three interview rounds; received offer promises 15 LPA with no interview and a ₹3,000 fee.",
+      "compare": {
+        "original_listing": {
+          "source_platform": "Naukri",
+          "company_name": "Example Technologies",
+          "job_title": "Software Developer",
+          "salary": "4-6 LPA",
+          "location": "Bengaluru",
+          "experience_requirement": "1-3 years",
+          "employment_type": "Full-time",
+          "work_mode": "Hybrid",
+          "recruiter_email": "careers@exampletech.in",
+          "interview_process": "Three rounds (DSA, System Design, HR)",
+          "payment_requirements": "None",
+          "job_id": "120825009412",
+          "job_description": "Full-stack Python and React development role based in Bengaluru with structured technical interviews."
+        },
+        "received_offer": {
+          "source_platform": "WhatsApp",
+          "company_name": "Example Technologies",
+          "job_title": "Software Developer",
+          "salary": "15 LPA",
+          "location": "Remote",
+          "experience_requirement": "Fresher / No experience",
+          "employment_type": "Full-time",
+          "work_mode": "Remote",
+          "recruiter_email": "exampletech.hr24@gmail.com",
+          "interview_process": "No interview — direct selection",
+          "payment_requirements": "₹3,000 refundable registration fee",
+          "job_id": "EXP-9910",
+          "job_description": "Direct selection without interview. Earn 15 LPA working remotely. Pay ₹3,000 registration fee within 24 hours and share OTP to activate payroll."
+        }
+      }
+    },
+    {
+      "id": "ver-sample-6",
+      "module": "document",
+      "label": "Sample 6 — Demonstration PDF Offer Letter with Fee Demand",
+      "badge": "Demonstration · PDF Lab",
+      "description": "Generates a local demonstration PDF offer letter containing upfront security deposit instructions and a suspicious URL for Evidence Lab testing.",
+      "document": {
+        "claimed_company": "Zenith FinTech Solutions",
+        "demo_pdf": true
+      }
+    },
+    {
+      "id": "ver-sample-7",
+      "module": "domain",
+      "label": "Sample 7 — Non-Existent Domain / Unavailable Lookup Handling",
+      "badge": "Demonstration · NXDOMAIN",
+      "description": "Queries an invalid reserved .invalid domain via live DNS (with consent) to demonstrate genuine NXDOMAIN / unavailable handling without fake results.",
+      "domain": {
+        "domain": "nonexistent-recruiter-portal-demo.invalid"
+      }
+    }
+  ]
+}

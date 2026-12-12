@@ -1,0 +1,600 @@
+<!-- =========================================================
+     PAGE: VERIFICATION (ISOLATED MODULE)
+     ========================================================= -->
+<section id="view-verification" class="page-view jsv-verification" aria-labelledby="verification-heading" hidden>
+  <div class="page-intro">
+    <div class="page-intro-left">
+      <p class="eyebrow">RECRUITMENT INTELLIGENCE / SOURCE VERIFICATION</p>
+      <h1 id="verification-heading" class="hero-title">Verify the opportunity.</h1>
+      <p class="hero-subtitle">Investigate recruitment sources, validate digital identities and identify inconsistencies before trusting a job offer.</p>
+    </div>
+    <div class="page-intro-right">
+      <span class="eyebrow">VERIFICATION CASE</span>
+      <div class="investigation-id-display" id="jsv-case-id" aria-live="polite">JSV—0001</div>
+    </div>
+  </div>
+
+  <div class="jsv-privacy-banner" role="note">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 1.5L13.5 3.65V7.9C13.5 11.35 11.1 13.95 8 15C4.9 13.95 2.5 11.35 2.5 7.9V3.65L8 1.5Z" stroke="currentColor" stroke-width="1.25"/>
+      <path d="M8 5.25V8.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+      <circle cx="8" cy="10.75" r="0.75" fill="currentColor"/>
+    </svg>
+    <span>Offline analysis remains local. Optional live DNS checks transmit only the submitted public domain name to the selected DNS service.</span>
+  </div>
+
+  <!-- Demonstration Sample Bar & Secondary Module Navigation -->
+  <div class="jsv-controls-bar">
+    <nav class="jsv-subnav" aria-label="Verification modules" role="tablist">
+      <button type="button" role="tab" class="jsv-tab is-active" data-jsv-tab="platform" aria-selected="true">Portal Verification</button>
+      <button type="button" role="tab" class="jsv-tab" data-jsv-tab="company" aria-selected="false">Company Identity</button>
+      <button type="button" role="tab" class="jsv-tab" data-jsv-tab="domain" aria-selected="false">Domain Intelligence</button>
+      <button type="button" role="tab" class="jsv-tab" data-jsv-tab="compare" aria-selected="false">Compare Evidence</button>
+      <button type="button" role="tab" class="jsv-tab" data-jsv-tab="document" aria-selected="false">Evidence Lab</button>
+      <button type="button" role="tab" class="jsv-tab" data-jsv-tab="report" aria-selected="false">Report Fraud</button>
+    </nav>
+
+    <div class="jsv-sample-picker">
+      <label for="jsv-sample-selector" class="jsv-label-inline font-mono">DEMO SCENARIO</label>
+      <select id="jsv-sample-selector" class="jsv-input jsv-select" aria-label="Select fictional verification sample scenario">
+        <option value="">Load fictional demonstration sample…</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="jsv-sample-notice" id="jsv-sample-notice" hidden></div>
+
+  <!-- =========================================================
+       MODULE 1: PORTAL VERIFICATION
+       ========================================================= -->
+  <div class="jsv-module-panel" id="jsv-mod-platform" role="tabpanel">
+    <div class="jsv-split-grid">
+      <div class="jsv-panel">
+        <p class="jsv-eyebrow">01 / PORTAL VERIFICATION</p>
+        <h2 class="jsv-panel-title">Job portal &amp; listing origin</h2>
+        <p class="jsv-panel-desc">Validate whether a listing URL resolves to a legitimate portal root domain and check for brand impersonation.</p>
+
+        <form id="jsv-platform-form" class="jsv-form" novalidate>
+          <div class="jsv-grid-2">
+            <div class="jsv-field">
+              <label for="jsv-plat-source" class="jsv-label">Source platform</label>
+              <select id="jsv-plat-source" class="jsv-input jsv-select">
+                <option value="naukri">Naukri</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="indeed">Indeed</option>
+                <option value="foundit">Foundit</option>
+                <option value="internshala">Internshala</option>
+                <option value="glassdoor">Glassdoor</option>
+                <option value="company_careers">Company careers website</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="telegram">Telegram</option>
+                <option value="other">Other platform</option>
+              </select>
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-plat-company" class="jsv-label">Company name</label>
+              <input type="text" id="jsv-plat-company" class="jsv-input" placeholder="e.g. Apex Technologies Pvt. Ltd." maxlength="200">
+            </div>
+          </div>
+
+          <div class="jsv-field">
+            <label for="jsv-plat-url" class="jsv-label">Job listing URL</label>
+            <input type="url" id="jsv-plat-url" class="jsv-input font-mono" placeholder="https://www.naukri.com/job-listings-..." maxlength="500">
+          </div>
+
+          <div class="jsv-grid-2">
+            <div class="jsv-field">
+              <label for="jsv-plat-title" class="jsv-label">Job title</label>
+              <input type="text" id="jsv-plat-title" class="jsv-input" placeholder="e.g. Software Developer" maxlength="200">
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-plat-email" class="jsv-label">Recruiter email</label>
+              <input type="email" id="jsv-plat-email" class="jsv-input" placeholder="talent@company.com" maxlength="254">
+            </div>
+          </div>
+
+          <div class="jsv-field">
+            <label for="jsv-plat-orig-desc" class="jsv-label">Original job listing description <span class="jsv-opt">(optional)</span></label>
+            <textarea id="jsv-plat-orig-desc" class="jsv-input jsv-textarea" rows="3" placeholder="Paste the original listing details from the job portal if available…" maxlength="5000"></textarea>
+          </div>
+
+          <div class="jsv-field">
+            <label for="jsv-plat-offer" class="jsv-label">Received offer message <span class="jsv-opt">(optional)</span></label>
+            <textarea id="jsv-plat-offer" class="jsv-input jsv-textarea" rows="4" placeholder="Paste the offer message or chat text you received…" maxlength="8000"></textarea>
+          </div>
+
+          <div class="jsv-error" id="jsv-plat-error" role="alert" hidden></div>
+
+          <div class="jsv-actions">
+            <button type="submit" class="jsv-btn-primary" id="jsv-plat-submit">Verify portal &amp; listing →</button>
+            <button type="button" class="jsv-btn-secondary" data-jsv-reset="platform">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="jsv-report" id="jsv-plat-report" aria-live="polite">
+        <div class="jsv-report-head">
+          <span class="jsv-eyebrow jsv-eyebrow-dark">PORTAL VERIFICATION RESULT</span>
+          <span class="font-mono jsv-stamp" id="jsv-plat-stamp"></span>
+        </div>
+        <div class="jsv-empty" id="jsv-plat-empty">
+          <p class="jsv-empty-title">No portal URL inspected</p>
+          <p class="jsv-empty-copy">Submit a listing URL to validate official platform domains, inspect impersonation patterns, and extract job identifiers safely.</p>
+        </div>
+        <div class="jsv-report-body" id="jsv-plat-body" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODULE 2: COMPANY IDENTITY VERIFICATION
+       ========================================================= -->
+  <div class="jsv-module-panel" id="jsv-mod-company" role="tabpanel" hidden>
+    <div class="jsv-split-grid">
+      <div class="jsv-panel">
+        <p class="jsv-eyebrow">02 / COMPANY IDENTITY</p>
+        <h2 class="jsv-panel-title">Corporate identity &amp; email domain</h2>
+        <p class="jsv-panel-desc">Compare the recruiter's email domain against an independently confirmed official website and record corporate registry checks.</p>
+
+        <form id="jsv-company-form" class="jsv-form" novalidate>
+          <div class="jsv-grid-2">
+            <div class="jsv-field">
+              <label for="jsv-comp-name" class="jsv-label">Claimed company name</label>
+              <input type="text" id="jsv-comp-name" class="jsv-input" placeholder="e.g. Example Technologies Pvt. Ltd." maxlength="200">
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-comp-email" class="jsv-label">Recruiter email address</label>
+              <input type="email" id="jsv-comp-email" class="jsv-input" placeholder="recruiter@company.com" maxlength="254">
+            </div>
+          </div>
+
+          <div class="jsv-field">
+            <label for="jsv-comp-website" class="jsv-label">Independently confirmed official company website</label>
+            <input type="url" id="jsv-comp-website" class="jsv-input font-mono" placeholder="https://www.company.com" maxlength="300">
+          </div>
+
+          <div class="jsv-grid-2">
+            <div class="jsv-field">
+              <label for="jsv-comp-cin" class="jsv-label">Company registration / CIN <span class="jsv-opt">(optional)</span></label>
+              <input type="text" id="jsv-comp-cin" class="jsv-input font-mono" placeholder="e.g. U72900KA2019PTC123456" maxlength="40">
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-comp-contact" class="jsv-label">Official HR contact note <span class="jsv-opt">(optional)</span></label>
+              <input type="text" id="jsv-comp-contact" class="jsv-input" placeholder="e.g. Verified via official careers page" maxlength="200">
+            </div>
+          </div>
+
+          <label class="jsv-checkbox-row">
+            <input type="checkbox" id="jsv-comp-confirmed">
+            <span>I manually confirmed this company's registration on an official registry (e.g. MCA).</span>
+          </label>
+
+          <div class="jsv-resource-box">
+            <span class="jsv-label">OFFICIAL VERIFICATION RESOURCE</span>
+            <p class="jsv-resource-text">
+              Confirm Indian corporate incorporation independently via the
+              <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer" class="jsv-link">Ministry of Corporate Affairs (MCA)</a>.
+              A registered company still does not prove a specific job offer is genuine.
+            </p>
+          </div>
+
+          <div class="jsv-error" id="jsv-comp-error" role="alert" hidden></div>
+
+          <div class="jsv-actions">
+            <button type="submit" class="jsv-btn-primary" id="jsv-comp-submit">Verify company identity →</button>
+            <button type="button" class="jsv-btn-secondary" data-jsv-reset="company">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="jsv-report" id="jsv-comp-report" aria-live="polite">
+        <div class="jsv-report-head">
+          <span class="jsv-eyebrow jsv-eyebrow-dark">COMPANY IDENTITY ASSESSMENT</span>
+          <span class="font-mono jsv-stamp" id="jsv-comp-stamp"></span>
+        </div>
+        <div class="jsv-empty" id="jsv-comp-empty">
+          <p class="jsv-empty-title">No company identity checked</p>
+          <p class="jsv-empty-copy">Enter a recruiter email and confirmed official website to inspect domain alignment, lookalike similarity, and registration state.</p>
+        </div>
+        <div class="jsv-report-body" id="jsv-comp-body" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODULE 3: LIVE DOMAIN INTELLIGENCE
+       ========================================================= -->
+  <div class="jsv-module-panel" id="jsv-mod-domain" role="tabpanel" hidden>
+    <div class="jsv-split-grid">
+      <div class="jsv-panel">
+        <p class="jsv-eyebrow">03 / LIVE DOMAIN INTELLIGENCE</p>
+        <h2 class="jsv-panel-title">DNS &amp; registration inspection</h2>
+        <p class="jsv-panel-desc">Perform read-only public DNS lookups (A, AAAA, MX, TXT, SPF, DMARC) via Google Public DNS and optional RDAP domain age inspection.</p>
+
+        <form id="jsv-domain-form" class="jsv-form" novalidate>
+          <div class="jsv-field">
+            <label for="jsv-dom-input" class="jsv-label">Domain name, recruiter email, or company website</label>
+            <input type="text" id="jsv-dom-input" class="jsv-input font-mono" placeholder="e.g. northstarsystems.com" maxlength="300">
+          </div>
+
+          <label class="jsv-checkbox-row">
+            <input type="checkbox" id="jsv-dom-consent">
+            <span>I consent to sending only the extracted public domain name to Google Public DNS (<code>dns.google/resolve</code>) for live lookup.</span>
+          </label>
+
+          <label class="jsv-checkbox-row">
+            <input type="checkbox" id="jsv-dom-rdap">
+            <span>Include optional RDAP domain age &amp; registrar lookup (<code>rdap.org</code>).</span>
+          </label>
+
+          <div class="jsv-resource-box">
+            <span class="jsv-label">ICANN REGISTRATION RESOURCE</span>
+            <p class="jsv-resource-text">
+              Verify domain registrar records independently at
+              <a href="https://lookup.icann.org/" target="_blank" rel="noopener noreferrer" class="jsv-link">ICANN Lookup</a>.
+              Full email addresses, messages, and documents are never transmitted externally.
+            </p>
+          </div>
+
+          <div class="jsv-error" id="jsv-dom-error" role="alert" hidden></div>
+
+          <div class="jsv-actions">
+            <button type="submit" class="jsv-btn-primary" id="jsv-dom-submit">Inspect domain records →</button>
+            <button type="button" class="jsv-btn-secondary" data-jsv-reset="domain">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="jsv-report" id="jsv-dom-report" aria-live="polite">
+        <div class="jsv-report-head">
+          <span class="jsv-eyebrow jsv-eyebrow-dark">LIVE DNS &amp; RDAP REPORT</span>
+          <span class="font-mono jsv-stamp" id="jsv-dom-stamp"></span>
+        </div>
+        <div class="jsv-empty" id="jsv-dom-empty">
+          <p class="jsv-empty-title">No domain queried</p>
+          <p class="jsv-empty-copy">Enter a public domain and grant consent to retrieve live DNS A, AAAA, MX, SPF, DMARC, and optional RDAP registration records.</p>
+        </div>
+        <div class="jsv-report-body" id="jsv-dom-body" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODULE 4: CROSS-SOURCE JOB COMPARISON
+       ========================================================= -->
+  <div class="jsv-module-panel" id="jsv-mod-compare" role="tabpanel" hidden>
+    <form id="jsv-compare-form" novalidate>
+      <div class="jsv-compare-grid">
+        <!-- Left: Original Job Listing -->
+        <div class="jsv-panel">
+          <p class="jsv-eyebrow">04A / ORIGINAL LISTING</p>
+          <h2 class="jsv-panel-title">Original job listing</h2>
+          <p class="jsv-panel-desc">Details from the verified job portal or official careers page.</p>
+
+          <div class="jsv-form jsv-form-compact">
+            <div class="jsv-grid-2">
+              <div class="jsv-field">
+                <label for="jsv-orig-platform" class="jsv-label">Source platform</label>
+                <input type="text" id="jsv-orig-platform" class="jsv-input" placeholder="e.g. Naukri">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-company" class="jsv-label">Company name</label>
+                <input type="text" id="jsv-orig-company" class="jsv-input" placeholder="e.g. Example Technologies">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-title" class="jsv-label">Job title</label>
+                <input type="text" id="jsv-orig-title" class="jsv-input" placeholder="e.g. Software Developer">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-salary" class="jsv-label">Salary</label>
+                <input type="text" id="jsv-orig-salary" class="jsv-input" placeholder="e.g. 4-6 LPA or ₹40,000/month">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-location" class="jsv-label">Location</label>
+                <input type="text" id="jsv-orig-location" class="jsv-input" placeholder="e.g. Bengaluru">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-exp" class="jsv-label">Experience</label>
+                <input type="text" id="jsv-orig-exp" class="jsv-input" placeholder="e.g. 1-3 years">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-type" class="jsv-label">Employment type</label>
+                <input type="text" id="jsv-orig-type" class="jsv-input" placeholder="e.g. Full-time">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-mode" class="jsv-label">Work mode</label>
+                <input type="text" id="jsv-orig-mode" class="jsv-input" placeholder="e.g. Hybrid">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-email" class="jsv-label">Recruiter email</label>
+                <input type="email" id="jsv-orig-email" class="jsv-input" placeholder="careers@company.in">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-orig-id" class="jsv-label">Job ID</label>
+                <input type="text" id="jsv-orig-id" class="jsv-input font-mono" placeholder="e.g. 120825009412">
+              </div>
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-orig-interview" class="jsv-label">Interview process</label>
+              <input type="text" id="jsv-orig-interview" class="jsv-input" placeholder="e.g. Three rounds (Technical + HR)">
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-orig-payment" class="jsv-label">Payment requirements</label>
+              <input type="text" id="jsv-orig-payment" class="jsv-input" placeholder="e.g. None">
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-orig-desc" class="jsv-label">Job description</label>
+              <textarea id="jsv-orig-desc" class="jsv-input jsv-textarea" rows="3" placeholder="Original job description…"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Received Recruitment Offer -->
+        <div class="jsv-panel">
+          <p class="jsv-eyebrow">04B / RECEIVED OFFER</p>
+          <h2 class="jsv-panel-title">Received recruitment offer</h2>
+          <p class="jsv-panel-desc">Details from the email, WhatsApp/Telegram message, or offer letter.</p>
+
+          <div class="jsv-form jsv-form-compact">
+            <div class="jsv-grid-2">
+              <div class="jsv-field">
+                <label for="jsv-rec-platform" class="jsv-label">Source platform</label>
+                <input type="text" id="jsv-rec-platform" class="jsv-input" placeholder="e.g. WhatsApp">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-company" class="jsv-label">Company name</label>
+                <input type="text" id="jsv-rec-company" class="jsv-input" placeholder="e.g. Example Technologies">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-title" class="jsv-label">Job title</label>
+                <input type="text" id="jsv-rec-title" class="jsv-input" placeholder="e.g. Software Developer">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-salary" class="jsv-label">Salary</label>
+                <input type="text" id="jsv-rec-salary" class="jsv-input" placeholder="e.g. 15 LPA">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-location" class="jsv-label">Location</label>
+                <input type="text" id="jsv-rec-location" class="jsv-input" placeholder="e.g. Remote">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-exp" class="jsv-label">Experience</label>
+                <input type="text" id="jsv-rec-exp" class="jsv-input" placeholder="e.g. Fresher">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-type" class="jsv-label">Employment type</label>
+                <input type="text" id="jsv-rec-type" class="jsv-input" placeholder="e.g. Full-time">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-mode" class="jsv-label">Work mode</label>
+                <input type="text" id="jsv-rec-mode" class="jsv-input" placeholder="e.g. Remote">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-email" class="jsv-label">Recruiter email</label>
+                <input type="email" id="jsv-rec-email" class="jsv-input" placeholder="hr24@gmail.com">
+              </div>
+              <div class="jsv-field">
+                <label for="jsv-rec-id" class="jsv-label">Job ID</label>
+                <input type="text" id="jsv-rec-id" class="jsv-input font-mono" placeholder="e.g. EXP-9910">
+              </div>
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-rec-interview" class="jsv-label">Interview process</label>
+              <input type="text" id="jsv-rec-interview" class="jsv-input" placeholder="e.g. No interview">
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-rec-payment" class="jsv-label">Payment requirements</label>
+              <input type="text" id="jsv-rec-payment" class="jsv-input" placeholder="e.g. ₹3,000 registration fee">
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-rec-desc" class="jsv-label">Job description</label>
+              <textarea id="jsv-rec-desc" class="jsv-input jsv-textarea" rows="3" placeholder="Received offer text…"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="jsv-compare-actions-bar">
+        <div class="jsv-error" id="jsv-cmp-error" role="alert" hidden></div>
+        <div class="jsv-actions">
+          <button type="submit" class="jsv-btn-primary" id="jsv-cmp-submit">Compare Evidence →</button>
+          <button type="button" class="jsv-btn-secondary" data-jsv-reset="compare">Reset</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="jsv-report jsv-report-full" id="jsv-cmp-report" aria-live="polite" hidden>
+      <div class="jsv-report-head">
+        <span class="jsv-eyebrow jsv-eyebrow-dark">CROSS-SOURCE DISCREPANCY ANALYSIS</span>
+        <span class="font-mono jsv-stamp" id="jsv-cmp-stamp"></span>
+      </div>
+      <div class="jsv-report-body" id="jsv-cmp-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODULE 5: DIGITAL EVIDENCE LAB (PDF & SHA-256)
+       ========================================================= -->
+  <div class="jsv-module-panel" id="jsv-mod-document" role="tabpanel" hidden>
+    <div class="jsv-split-grid">
+      <div class="jsv-panel">
+        <p class="jsv-eyebrow">05 / DIGITAL EVIDENCE LAB</p>
+        <h2 class="jsv-panel-title">PDF offer letter inspection</h2>
+        <p class="jsv-panel-desc">Extract text in memory using <code>pypdf</code>, compute a SHA-256 evidence fingerprint, and inspect embedded URLs without executing scripts or storing documents.</p>
+
+        <form id="jsv-doc-form" class="jsv-form" novalidate>
+          <div class="jsv-dropzone" id="jsv-dropzone" tabindex="0" role="button" aria-label="Upload PDF offer letter by clicking or dragging">
+            <input type="file" id="jsv-doc-file" accept=".pdf,application/pdf" hidden>
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M7 4H18L22 8V24H7V4Z" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M18 4V8H22" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M14.5 19V12M14.5 12L11.5 15M14.5 12L17.5 15" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            <p class="jsv-drop-title" id="jsv-drop-label">Drop PDF offer letter here or click to select</p>
+            <p class="jsv-drop-meta font-mono" id="jsv-drop-meta">MAX 5 MB · MAX 20 PAGES · IN-MEMORY ONLY</p>
+          </div>
+
+          <div class="jsv-grid-2">
+            <div class="jsv-field">
+              <label for="jsv-doc-company" class="jsv-label">Claimed company <span class="jsv-opt">(optional)</span></label>
+              <input type="text" id="jsv-doc-company" class="jsv-input" placeholder="e.g. Zenith FinTech Solutions" maxlength="200">
+            </div>
+            <div class="jsv-field">
+              <label for="jsv-doc-hash" class="jsv-label">Compare SHA-256 hash <span class="jsv-opt">(optional)</span></label>
+              <input type="text" id="jsv-doc-hash" class="jsv-input font-mono" placeholder="64-character hex digest" maxlength="64">
+            </div>
+          </div>
+
+          <div class="jsv-error" id="jsv-doc-error" role="alert" hidden></div>
+
+          <div class="jsv-actions">
+            <button type="submit" class="jsv-btn-primary" id="jsv-doc-submit">Analyze PDF document →</button>
+            <button type="button" class="jsv-btn-secondary" id="jsv-doc-demo-btn">Run Sample 6 Demo PDF</button>
+            <button type="button" class="jsv-btn-secondary" data-jsv-reset="document">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="jsv-report" id="jsv-doc-report" aria-live="polite">
+        <div class="jsv-report-head">
+          <span class="jsv-eyebrow jsv-eyebrow-dark">PDF FORENSIC REPORT</span>
+          <span class="font-mono jsv-stamp" id="jsv-doc-stamp"></span>
+        </div>
+        <div class="jsv-empty" id="jsv-doc-empty">
+          <p class="jsv-empty-title">No PDF evidence analyzed</p>
+          <p class="jsv-empty-copy">Upload a PDF offer letter (up to 5 MB) or run the Sample 6 demonstration PDF to extract text, check embedded links, and compute its SHA-256 fingerprint.</p>
+        </div>
+        <div class="jsv-report-body" id="jsv-doc-body" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODULE 6: CYBERCRIME REPORTING ASSISTANT
+       ========================================================= -->
+  <div class="jsv-module-panel" id="jsv-mod-report" role="tabpanel" hidden>
+    <div class="jsv-split-grid">
+      <div class="jsv-panel">
+        <p class="jsv-eyebrow">06 / CYBERCRIME REPORTING ASSISTANT</p>
+        <h2 class="jsv-panel-title">Evidence preservation &amp; official reporting</h2>
+        <p class="jsv-panel-desc">Prepare a privacy-redacted incident summary and follow official cybercrime reporting channels without exposing sensitive personal data.</p>
+
+        <div class="jsv-guidance-stack">
+          <div class="jsv-guidance-block">
+            <h3 class="jsv-subhead">IMMEDIATE PROTECTIVE STEPS</h3>
+            <ul class="jsv-list">
+              <li>Do not transfer money, purchase gift cards, or send cryptocurrency to any recruiter.</li>
+              <li>Never share OTPs, banking PINs, passwords, or remote desktop control (AnyDesk / TeamViewer).</li>
+              <li>Independently contact the claimed company through its official website before taking action.</li>
+            </ul>
+          </div>
+
+          <div class="jsv-guidance-block">
+            <h3 class="jsv-subhead">EVIDENCE PRESERVATION GUIDANCE</h3>
+            <ul class="jsv-list">
+              <li>Preserve full email headers (`.eml`), WhatsApp/Telegram chat exports, and payment transaction IDs.</li>
+              <li>Retain original PDF offer letters unmodified alongside their SHA-256 fingerprint.</li>
+              <li>Capture full-page screenshots showing sender addresses, URLs, and timestamps.</li>
+            </ul>
+          </div>
+
+          <div class="jsv-resource-box">
+            <span class="jsv-label">OFFICIAL REPORTING CHANNELS (INDIA)</span>
+            <p class="jsv-resource-text">
+              <strong>National Cyber Crime Reporting Portal:</strong>
+              <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="jsv-link">https://cybercrime.gov.in/</a><br>
+              <strong>Financial Cyber Fraud Helpline:</strong> <span class="font-mono">1930</span> (dial immediately if money was transferred).
+            </p>
+          </div>
+
+          <p class="jsv-footnote">
+            JobShield never submits complaints automatically, never sends emails on your behalf, and does not publicly accuse any organization or individual of fraud.
+          </p>
+        </div>
+      </div>
+
+      <div class="jsv-report" id="jsv-assist-report">
+        <div class="jsv-report-head">
+          <span class="jsv-eyebrow jsv-eyebrow-dark">INCIDENT SUMMARY PREVIEW</span>
+          <span class="font-mono jsv-stamp" id="jsv-assist-stamp"></span>
+        </div>
+        <div class="jsv-report-body" id="jsv-assist-body"></div>
+        <div class="jsv-assist-actions">
+          <button type="button" class="jsv-btn-dark" id="jsv-download-incident-btn">Download redacted verification report</button>
+          <button type="button" class="jsv-btn-outline-dark" id="jsv-clear-session-btn">Clear verification session</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       UNIFIED DUAL ASSESSMENT, VERIFICATION MATRIX & SE TIMELINE
+       ========================================================= -->
+  <section class="jsv-unified-report" id="jsv-unified-report" aria-labelledby="jsv-unified-title" hidden>
+    <div class="jsv-unified-header">
+      <div>
+        <p class="jsv-eyebrow jsv-eyebrow-dark">FORENSIC SYNTHESIS / DUAL ASSESSMENT &amp; MATRIX</p>
+        <h2 id="jsv-unified-title" class="jsv-unified-title">Verification Assessment Report</h2>
+      </div>
+      <div class="jsv-unified-actions">
+        <button type="button" class="jsv-btn-outline-dark" id="jsv-download-unified-btn">Download verification report</button>
+      </div>
+    </div>
+
+    <!-- Dual Assessment (Section 13) -->
+    <div class="jsv-dual-grid">
+      <div class="jsv-dual-card">
+        <span class="jsv-eyebrow jsv-eyebrow-dark">MEASUREMENT 01 / RECRUITMENT FRAUD RISK (DETECTOR.PY)</span>
+        <div class="jsv-dual-score-row">
+          <span class="jsv-big-score font-mono" id="jsv-dual-fraud-score">0</span>
+          <span class="jsv-score-denom font-mono">/ 100</span>
+          <span class="jsv-risk-pill font-mono" id="jsv-dual-fraud-class">LOW RISK</span>
+        </div>
+        <div class="jsv-meter" id="jsv-dual-fraud-meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Recruitment fraud risk score"></div>
+        <p class="jsv-dual-meta font-mono" id="jsv-dual-fraud-meta">0 indicators detected</p>
+      </div>
+
+      <div class="jsv-dual-card">
+        <span class="jsv-eyebrow jsv-eyebrow-dark">MEASUREMENT 02 / VERIFICATION COVERAGE</span>
+        <div class="jsv-dual-score-row">
+          <span class="jsv-big-score font-mono" id="jsv-dual-cov-pct">0%</span>
+          <span class="jsv-risk-pill font-mono" id="jsv-dual-identity-status">UNVERIFIED</span>
+        </div>
+        <p class="jsv-dual-meta font-mono" id="jsv-dual-cov-counts">0 of 0 applicable checks completed</p>
+        <p class="jsv-dual-disclaimer">Coverage measures completed technical/manual checks — not authenticity probability or trust score.</p>
+      </div>
+    </div>
+
+    <!-- Social Engineering Pattern Analysis (Section 17) -->
+    <div class="jsv-section-block" id="jsv-se-section">
+      <div class="jsv-block-head">
+        <h3 class="jsv-block-title">Social Engineering Pattern Analysis</h3>
+        <span class="font-mono jsv-block-meta" id="jsv-se-meta">Evidence-supported indicators only</span>
+      </div>
+      <div class="jsv-se-timeline" id="jsv-se-timeline"></div>
+    </div>
+
+    <!-- 19-Row Forensic Verification Matrix (Section 14) -->
+    <div class="jsv-section-block">
+      <div class="jsv-block-head">
+        <h3 class="jsv-block-title">Forensic Verification Matrix</h3>
+        <span class="font-mono jsv-block-meta">19 verification dimensions</span>
+      </div>
+      <div class="jsv-matrix-wrap">
+        <table class="jsv-matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">Verification category</th>
+              <th scope="col">Result</th>
+              <th scope="col">Evidence</th>
+              <th scope="col">Method</th>
+              <th scope="col">Data source</th>
+              <th scope="col">Explanation</th>
+            </tr>
+          </thead>
+          <tbody id="jsv-matrix-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</section>

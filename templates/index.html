@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JobShield — Privacy-first monochrome recruitment fraud investigation workspace.">
+  <title>jobshield. — Recruitment Fraud Investigation Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/verification.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Global Navigation Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner container">
+      <a href="#workspace" class="brand" data-nav="workspace" aria-label="JobShield Workspace Home">
+        <svg class="brand-logo" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2.5L27 6.75V15.4C27 22.15 22.25 27.3 16 29.5C9.75 27.3 5 22.15 5 15.4V6.75L16 2.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="miter"/>
+          <path d="M16 7.5V24.2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.5 12.25H21.5" stroke="#858585" stroke-width="1.4"/>
+          <rect x="14.25" y="10.5" width="3.5" height="3.5" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark">jobshield.</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-nav="workspace" aria-current="page">Workspace</button>
+        <button type="button" class="nav-link" data-nav="verification">Verification</button>
+        <button type="button" class="nav-link" data-nav="investigations">Investigations</button>
+        <button type="button" class="nav-link" data-nav="intelligence">Intelligence</button>
+        <button type="button" class="nav-link" data-nav="about">About</button>
+      </nav>
+
+      <div class="header-status">
+        <div class="status-pill" id="engine-status-badge" title="Local heuristic engine status">
+          <span class="status-dot" id="engine-status-dot" aria-hidden="true"></span>
+          <span class="status-label" id="engine-status-text">Local Engine</span>
+        </div>
+
+        <div class="privacy-pill" title="All evidence analysis executes locally with zero external network calls">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="3" y="7" width="10" height="7" rx="1" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <span>Local Only</span>
+        </div>
+
+        <!-- Theme Switcher (Sun / Moon) -->
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          title="Switch to light theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.75" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.45 4.45M11.55 11.55L12.6 12.6M12.6 3.4L11.55 4.45M4.45 11.55L3.4 12.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden>
+            <path d="M13.2 9.85A5.5 5.5 0 0 1 6.15 2.8a5.5 5.5 0 1 0 7.05 7.05Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="miter"/>
+          </svg>
+        </button>
+
+        <!-- Workspace Settings Popover -->
+        <div class="settings-wrapper">
+          <button
+            type="button"
+            class="icon-btn"
+            id="settings-toggle"
+            aria-label="Workspace settings"
+            aria-expanded="false"
+            aria-controls="settings-popover"
+            title="Workspace preferences"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+              <rect x="4.5" y="3.2" width="2.2" height="2.6" fill="var(--surface-primary)" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="9.5" y="6.7" width="2.2" height="2.6" fill="var(--surface-primary)" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="5.5" y="10.2" width="2.2" height="2.6" fill="var(--surface-primary)" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </button>
+          <div class="settings-popover" id="settings-popover" role="dialog" aria-label="Workspace preferences" hidden>
+            <div class="popover-header">WORKSPACE SETTINGS</div>
+            <label class="toggle-row">
+              <span class="toggle-copy">
+                <span class="toggle-title">Save summaries to register</span>
+                <span class="toggle-desc">Stores non-sensitive metadata locally</span>
+              </span>
+              <input type="checkbox" id="setting-autosave" checked>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-copy">
+                <span class="toggle-title">Inline rule annotations</span>
+                <span class="toggle-desc">Display rule IDs beside highlighted text</span>
+              </span>
+              <input type="checkbox" id="setting-rule-tags" checked>
+            </label>
+          </div>
+        </div>
+
+        <!-- Analyst Auth Controls -->
+        <div class="auth-header-group" id="auth-guest-controls">
+          <button type="button" class="header-auth-btn" id="open-login-btn">Sign in</button>
+          <button type="button" class="header-auth-btn header-auth-btn-primary" id="open-register-btn">Register</button>
+        </div>
+
+        <div class="auth-user-group" id="auth-user-controls" hidden>
+          <div class="analyst-badge" id="analyst-badge" title="Signed-in analyst session">
+            <span class="analyst-initials font-mono" id="analyst-initials">AN</span>
+            <span class="analyst-name" id="analyst-name">Analyst</span>
+          </div>
+          <button type="button" class="header-auth-btn" id="logout-btn">Sign out</button>
+        </div>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav container" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <button type="button" class="mobile-nav-link is-active" data-nav="workspace">Workspace</button>
+      <button type="button" class="mobile-nav-link" data-nav="verification">Verification</button>
+      <button type="button" class="mobile-nav-link" data-nav="investigations">Investigations</button>
+      <button type="button" class="mobile-nav-link" data-nav="intelligence">Intelligence</button>
+      <button type="button" class="mobile-nav-link" data-nav="about">About</button>
+      <div class="mobile-auth-row" id="mobile-auth-guest">
+        <button type="button" class="header-auth-btn" id="mobile-login-btn">Sign in</button>
+        <button type="button" class="header-auth-btn header-auth-btn-primary" id="mobile-register-btn">Register</button>
+      </div>
+      <div class="mobile-auth-row" id="mobile-auth-user" hidden>
+        <span class="mobile-user-label font-mono" id="mobile-user-label"></span>
+        <button type="button" class="header-auth-btn" id="mobile-logout-btn">Sign out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-shell container">
+    <!-- =========================================================
+         PAGE 1: WORKSPACE
+         ========================================================= -->
+    <section id="view-workspace" class="page-view is-active" aria-labelledby="workspace-heading">
+      <div class="page-intro">
+        <div class="page-intro-left">
+          <p class="eyebrow">SECURITY / RECRUITMENT INTELLIGENCE</p>
+          <h1 id="workspace-heading" class="hero-title">Trust, but verify.</h1>
+          <p class="hero-subtitle">Investigate suspicious recruitment offers before you take the next step.</p>
+        </div>
+        <div class="page-intro-right">
+          <span class="eyebrow">INVESTIGATION NO.</span>
+          <div class="investigation-id-display" id="active-investigation-id" aria-live="polite">JS—0001</div>
+          <div class="session-mode-tag font-mono" id="session-mode-tag">LOCAL WORKSPACE</div>
+        </div>
+      </div>
+
+      <hr class="section-rule">
+
+      <div class="workspace-grid">
+        <!-- LEFT PANEL: EVIDENCE WORKSPACE (DARK) -->
+        <section class="evidence-panel" aria-labelledby="evidence-heading">
+          <div class="panel-header-row">
+            <div>
+              <p class="eyebrow">01 / EVIDENCE</p>
+              <h2 id="evidence-heading" class="panel-title">Recruitment evidence</h2>
+              <p class="panel-subtitle">Submit the information associated with the recruitment offer.</p>
+            </div>
+          </div>
+
+          <div class="sample-bar">
+            <label for="sample-selector" class="field-label">SAMPLE EVIDENCE</label>
+            <div class="sample-controls">
+              <select id="sample-selector" class="field-input field-select" aria-label="Select fictional sample job offer">
+                <option value="">Select a sample offer to inspect…</option>
+              </select>
+            </div>
+          </div>
+
+          <form id="investigation-form" novalidate>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="company-name" class="field-label">Company name</label>
+                <input
+                  type="text"
+                  id="company-name"
+                  name="company_name"
+                  class="field-input"
+                  placeholder="e.g. Northstar Systems Inc."
+                  maxlength="200"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="recruiter-name" class="field-label">Recruiter name <span class="label-optional">(optional)</span></label>
+                <input
+                  type="text"
+                  id="recruiter-name"
+                  name="recruiter_name"
+                  class="field-input"
+                  placeholder="e.g. Priya Nair"
+                  maxlength="160"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="recruiter-email" class="field-label">Recruiter email</label>
+                <input
+                  type="email"
+                  id="recruiter-email"
+                  name="recruiter_email"
+                  class="field-input"
+                  placeholder="e.g. talent@company.com"
+                  maxlength="254"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="job-role" class="field-label">Job role <span class="label-optional">(optional)</span></label>
+                <input
+                  type="text"
+                  id="job-role"
+                  name="job_role"
+                  class="field-input"
+                  placeholder="e.g. Security Analyst"
+                  maxlength="200"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="website-url" class="field-label">Recruitment website URL</label>
+              <input
+                type="url"
+                id="website-url"
+                name="website_url"
+                class="field-input font-mono"
+                placeholder="https://careers.company.com/role"
+                maxlength="500"
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="offer-message" class="field-label">Job offer message</label>
+                <span class="char-counter font-mono" id="message-char-count" aria-live="polite">0 / 10,000</span>
+              </div>
+              <textarea
+                id="offer-message"
+                name="message"
+                class="field-input field-textarea"
+                rows="6"
+                maxlength="10000"
+                placeholder="Paste the complete email, chat message, or recruitment offer text here…"
+              ></textarea>
+            </div>
+
+            <div class="form-error-banner" id="form-error-banner" role="alert" hidden></div>
+
+            <div class="privacy-notice">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.5L13.5 3.65V7.9C13.5 11.35 11.1 13.95 8 15C4.9 13.95 2.5 11.35 2.5 7.9V3.65L8 1.5Z" stroke="currentColor" stroke-width="1.25"/>
+                <path d="M8 5.25V8.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/>
+                <circle cx="8" cy="10.75" r="0.75" fill="currentColor"/>
+              </svg>
+              <span>Your submitted evidence is processed locally and is not sent to external services.</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="run-investigation-btn">
+                <span>Run investigation</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn-secondary" id="reset-form-btn">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- RIGHT PANEL: INVESTIGATION REPORT (PLATINUM PAPER) -->
+        <section class="report-panel" id="report-panel" aria-labelledby="report-heading" aria-live="polite">
+          <div class="report-top-meta">
+            <p class="eyebrow eyebrow-dark">02 / INVESTIGATION REPORT</p>
+            <div class="report-meta-stamp font-mono" id="report-meta-stamp" hidden></div>
+          </div>
+
+          <!-- Empty State -->
+          <div class="report-empty" id="report-empty">
+            <svg class="empty-doc-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M10 6H27L34 13V38H10V6Z" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M27 6V13H34" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M15 20H29M15 25.5H29M15 31H23" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+            </svg>
+            <h2 id="report-heading" class="report-empty-title">No evidence analyzed</h2>
+            <p class="report-empty-copy">Submit recruitment evidence to generate your security assessment.</p>
+          </div>
+
+          <!-- Loading Skeleton State (visible only during real API call) -->
+          <div class="report-loading" id="report-loading" hidden aria-label="Analyzing recruitment evidence">
+            <div class="skeleton-line skeleton-sm"></div>
+            <div class="skeleton-score-row">
+              <div class="skeleton-block skeleton-score"></div>
+              <div class="skeleton-block skeleton-badge"></div>
+            </div>
+            <div class="skeleton-block skeleton-meter"></div>
+            <div class="skeleton-line skeleton-md"></div>
+            <div class="skeleton-line skeleton-lg"></div>
+            <div class="skeleton-line skeleton-lg"></div>
+            <div class="skeleton-line skeleton-md"></div>
+          </div>
+
+          <!-- Active Forensic Report -->
+          <div class="report-content" id="report-content" hidden>
+            <div class="print-only-header">
+              <div class="print-brand">jobshield.</div>
+              <div class="print-title">RECRUITMENT SECURITY ASSESSMENT REPORT</div>
+            </div>
+
+            <div class="report-subject-bar" id="report-subject-bar">
+              <div>
+                <span class="subject-label">ORGANIZATION</span>
+                <div class="subject-value" id="report-company-name">—</div>
+              </div>
+              <div>
+                <span class="subject-label">ROLE</span>
+                <div class="subject-value" id="report-job-role">—</div>
+              </div>
+              <div>
+                <span class="subject-label">SENDER DOMAIN</span>
+                <div class="subject-value font-mono" id="report-email-domain">—</div>
+              </div>
+              <div>
+                <span class="subject-label">TARGET HOST</span>
+                <div class="subject-value font-mono" id="report-url-host">—</div>
+              </div>
+            </div>
+
+            <!-- Risk Score Visualization -->
+            <div class="score-section">
+              <div class="score-hero-row">
+                <div class="score-number-wrap">
+                  <span class="score-value font-mono" id="report-score-value">0</span>
+                  <span class="score-denom font-mono">/ 100</span>
+                </div>
+                <div class="score-classification-col">
+                  <div class="risk-badge" id="report-risk-badge">
+                    <span class="risk-glyph" id="report-risk-glyph" aria-hidden="true"></span>
+                    <span id="report-risk-label">LOW RISK</span>
+                  </div>
+                  <div class="indicator-count font-mono" id="report-indicator-count">0 indicators detected</div>
+                  <div class="raw-score-note font-mono" id="report-raw-score-note"></div>
+                </div>
+              </div>
+
+              <!-- Segmented Precision Risk Scale (35 narrow vertical segments) -->
+              <div class="risk-scale-wrap">
+                <div
+                  class="risk-segments"
+                  id="risk-segments"
+                  role="meter"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  aria-label="Recruitment fraud risk score"
+                ></div>
+                <div class="scale-ticks font-mono" aria-hidden="true">
+                  <span class="tick-0">0</span>
+                  <span class="tick-30">30</span>
+                  <span class="tick-60">60</span>
+                  <span class="tick-100">100</span>
+                </div>
+                <div class="scale-zones font-mono" aria-hidden="true">
+                  <span>LOW RISK</span>
+                  <span>SUSPICIOUS</span>
+                  <span>HIGH RISK</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Critical Sensitive Credential Alert (if triggered even below 60) -->
+            <div class="critical-warning-box" id="critical-warning-box" role="alert" hidden>
+              <div class="critical-warning-title">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 1.75L14.5 13.5H1.5L8 1.75Z" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M8 6.25V9.5" stroke="currentColor" stroke-width="1.35"/>
+                  <circle cx="8" cy="11.5" r="0.75" fill="currentColor"/>
+                </svg>
+                <span>CRITICAL CREDENTIAL / IDENTITY RISK DETECTED</span>
+              </div>
+              <p>
+                This offer requests sensitive credentials, government identification, OTPs, or banking details.
+                Do not disclose this information regardless of the overall numerical score.
+              </p>
+            </div>
+
+            <!-- 7-Module Coverage Diagnostic Matrix -->
+            <div class="report-block">
+              <div class="report-block-header">
+                <h3 class="report-section-label">MODULE DIAGNOSTIC MATRIX</h3>
+                <span class="font-mono report-block-meta" id="module-coverage-summary">7 / 7 EVALUATED</span>
+              </div>
+              <div class="module-coverage-grid" id="module-coverage-grid"></div>
+            </div>
+
+            <!-- Detected Security Indicators -->
+            <div class="report-block">
+              <div class="report-block-header">
+                <h3 class="report-section-label">DETECTED SECURITY INDICATORS</h3>
+                <span class="font-mono report-block-meta" id="findings-score-summary"></span>
+              </div>
+
+              <div class="findings-list" id="findings-list"></div>
+            </div>
+
+            <!-- Evidence Inspection -->
+            <div class="report-block">
+              <div class="report-block-header">
+                <h3 class="report-section-label">EVIDENCE INSPECTION</h3>
+                <span class="font-mono report-block-meta" id="highlight-count-label"></span>
+              </div>
+              <div class="evidence-document" id="evidence-document"></div>
+              <div class="external-evidence-list" id="external-evidence-list" hidden></div>
+            </div>
+
+            <!-- Security Recommendation Section -->
+            <div class="report-block">
+              <h3 class="report-section-heading">Recommended action</h3>
+              <ul class="recommendation-list" id="recommendation-list"></ul>
+              <p class="report-disclaimer" id="report-disclaimer"></p>
+            </div>
+
+            <!-- Report Actions -->
+            <div class="report-actions no-print">
+              <button type="button" class="report-action-btn" id="download-report-btn">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+                  <path d="M2.5 12.5V13.5H13.5V12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+                </svg>
+                <span>Download report</span>
+              </button>
+              <button type="button" class="report-action-btn" id="print-report-btn">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 5.5V2H12V5.5" stroke="currentColor" stroke-width="1.3"/>
+                  <rect x="2" y="5.5" width="12" height="5.5" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M4.5 9.5H11.5V14H4.5V9.5Z" fill="#F0F0EE" stroke="currentColor" stroke-width="1.3"/>
+                </svg>
+                <span>Print report</span>
+              </button>
+              <button type="button" class="report-action-btn" id="new-investigation-btn">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>
+                </svg>
+                <span>New investigation</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    {% include 'verification.html' %}
+
+    <!-- =========================================================
+         PAGE 2: INVESTIGATIONS REGISTER
+         ========================================================= -->
+    <section id="view-investigations" class="page-view" aria-labelledby="investigations-heading" hidden>
+      <div class="page-intro">
+        <div class="page-intro-left">
+          <p class="eyebrow">CASE MANAGEMENT / INVESTIGATION REGISTER</p>
+          <h1 id="investigations-heading" class="hero-title">Investigations</h1>
+          <p class="hero-subtitle">Review and manage your previous recruitment security assessments.</p>
+        </div>
+      </div>
+
+      <hr class="section-rule">
+
+      <!-- Compact 4-Metric Horizontal Strip -->
+      <div class="metrics-strip" role="region" aria-label="Investigation summary statistics">
+        <div class="metric-cell">
+          <span class="metric-label">TOTAL INVESTIGATIONS</span>
+          <span class="metric-value font-mono" id="metric-total">0</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">LOW RISK</span>
+          <span class="metric-value font-mono metric-low" id="metric-low">0</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">SUSPICIOUS</span>
+          <span class="metric-value font-mono metric-medium" id="metric-medium">0</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">HIGH RISK</span>
+          <span class="metric-value font-mono metric-high" id="metric-high">0</span>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="register-toolbar">
+        <div class="register-filters">
+          <div class="search-field-wrap">
+            <label for="register-search" class="sr-only">Search investigations</label>
+            <input
+              type="search"
+              id="register-search"
+              class="field-input"
+              placeholder="Search ID or organization…"
+            >
+          </div>
+          <div>
+            <label for="register-filter" class="sr-only">Filter by risk level</label>
+            <select id="register-filter" class="field-input field-select">
+              <option value="all">All classifications</option>
+              <option value="low">Low Risk</option>
+              <option value="medium">Suspicious</option>
+              <option value="high">High Risk</option>
+            </select>
+          </div>
+          <div>
+            <label for="register-sort" class="sr-only">Sort investigations</label>
+            <select id="register-sort" class="field-input field-select">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="score-desc">Highest risk score</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn-secondary" id="clear-history-btn">Clear history</button>
+      </div>
+
+      <p class="privacy-register-note" id="register-privacy-note">
+        Only non-sensitive assessment summaries are stored locally. Submitted messages, emails, and credentials are never retained.
+      </p>
+
+      <!-- Register Table -->
+      <div class="table-scroll-wrap" id="register-table-wrap">
+        <table class="register-table">
+          <thead>
+            <tr>
+              <th scope="col">Investigation ID</th>
+              <th scope="col">Organization</th>
+              <th scope="col">Date</th>
+              <th scope="col">Risk score</th>
+              <th scope="col">Classification</th>
+              <th scope="col">Findings</th>
+              <th scope="col" class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="register-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="register-empty" id="register-empty" hidden>
+        <p class="register-empty-title">No investigations recorded</p>
+        <p class="register-empty-copy">Completed investigations will appear in this register when summary saving is enabled.</p>
+        <button type="button" class="btn-primary" data-nav="workspace">Open workspace →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: INTELLIGENCE & AWARENESS
+         ========================================================= -->
+    <section id="view-intelligence" class="page-view" aria-labelledby="intelligence-heading" hidden>
+      <div class="page-intro">
+        <div class="page-intro-left">
+          <p class="eyebrow">THREAT INTELLIGENCE / AWARENESS</p>
+          <h1 id="intelligence-heading" class="hero-title">Know the threat.</h1>
+          <p class="hero-subtitle">Understand how recruitment scams exploit trust, urgency and opportunity.</p>
+        </div>
+        <div class="page-intro-right">
+          <span class="eyebrow">REFERENCE BRIEF</span>
+          <div class="investigation-id-display">8 TAXONOMIES</div>
+        </div>
+      </div>
+
+      <hr class="section-rule">
+
+      <div class="editorial-feed">
+        <article class="intel-row">
+          <div class="intel-index-col">
+            <span class="intel-num font-mono">01</span>
+            <svg class="intel-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="3" y="6" width="22" height="16" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M3 11H25" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="8.5" cy="16.5" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="intel-main-col">
+            <h2 class="intel-title">Advance fee fraud</h2>
+            <p class="intel-desc">Fraudulent recruiters fabricate onboarding prerequisites—such as training deposits, security verification fees, visa paperwork, or hardware shipping charges—promising full reimbursement on the first paycheck.</p>
+          </div>
+          <div class="intel-meta-col">
+            <div class="intel-subblock">
+              <h3>WARNING SIGNS</h3>
+              <ul>
+                <li>Requests for wire transfers, gift cards, UPI, or cryptocurrency</li>
+                <li>Mandatory payment to unlock an employee portal or ID badge</li>
+              </ul>
+            </div>
+            <div class="intel-subblock">
+              <h3>PREVENTION</h3>
+              <p>Legitimate employers absorb onboarding costs and never charge candidates to apply or start work.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="intel-row intel-row-alt">
+          <div class="intel-index-col">
+            <span class="intel-num font-mono">02</span>
+            <svg class="intel-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="10" r="4" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M6 23C6 18.8 9.6 16 14 16C18.4 16 22 18.8 22 23" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M20 5L24 9M24 5L20 9" stroke="#858585" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="intel-main-col">
+            <h2 class="intel-title">Recruiter impersonation</h2>
+            <p class="intel-desc">Attackers copy names, titles, and photos of real HR personnel at well-known enterprises, then message targets from free webmail addresses or lookalike domains.</p>
+          </div>
+          <div class="intel-meta-col">
+            <div class="intel-subblock">
+              <h3>WARNING SIGNS</h3>
+              <ul>
+                <li>Emails sent from <code>@gmail.com</code> or hyphenated lookalike domains</li>
+                <li>Inconsistent job codes absent from the company's public careers page</li>
+              </ul>
+            </div>
+            <div class="intel-subblock">
+              <h3>PREVENTION</h3>
+              <p>Verify the recruiter's domain headers and independently locate the role on the employer's official website.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="intel-row">
+          <div class="intel-index-col">
+            <span class="intel-num font-mono">03</span>
+            <svg class="intel-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M11 17L17 11" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M14.5 7.5L17 5C18.9 3.1 22 3.1 23.9 5C25.8 6.9 25.8 10 23.9 11.9L21.4 14.4" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M13.5 20.5L11 23C9.1 24.9 6 24.9 4.1 23C2.2 21.1 2.2 18 4.1 16.1L6.6 13.6" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="intel-main-col">
+            <h2 class="intel-title">Recruitment phishing</h2>
+            <p class="intel-desc">Malicious links disguised as candidate onboarding portals, interview schedulers, or payroll setup pages harvest SSO credentials or deliver malware payloads.</p>
+          </div>
+          <div class="intel-meta-col">
+            <div class="intel-subblock">
+              <h3>WARNING SIGNS</h3>
+              <ul>
+                <li>Shortened URLs, raw IP addresses, or unencrypted <code>http://</code> portals</li>
+                <li>Prompts to sign in using personal banking or email passwords</li>
+              </ul>
+            </div>
+            <div class="intel-subblock">
+              <h3>PREVENTION</h3>
+              <p>Inspect full domain names carefully before clicking and never reuse personal passwords on external portals.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="intel-row intel-row-alt">
+          <div class="intel-index-col">
+            <span class="intel-num font-mono">04</span>
+            <svg class="intel-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="6" y="12" width="16" height="11" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M9.5 12V8.5C9.5 6 11.5 4 14 4C16.5 4 18.5 6 18.5 8.5V12" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="14" cy="17.5" r="1.4" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="intel-main-col">
+            <h2 class="intel-title">Credential theft</h2>
+            <p class="intel-desc">Scammers masquerade as HR compliance officers to extract one-time passwords (OTPs), government ID scans, Social Security numbers, or remote desktop access.</p>
+          </div>
+          <div class="intel-meta-col">
+            <div class="intel-subblock">
+              <h3>WARNING SIGNS</h3>
+              <ul>
+                <li>Upfront demands for passport scans, Aadhaar/SSN, or bank PINs</li>
+                <li>Requests to install AnyDesk or TeamViewer for "device configuration"</li>
+              </ul>
+            </div>
+            <div class="intel-subblock">
+              <h3>PREVENTION</h3>
+              <p>Never share OTPs, banking PINs, or remote screen control with unverified interviewers.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="intel-row">
+          <div class="intel-index-col">
+            <span class="intel-num font-mono">05</span>
+            <svg class="intel-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="4" y="6" width="20" height="13" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M2 22H26" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M10 12.5H18" stroke="#858585" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="intel-main-col">
+            <h2 class="intel-title">Work-from-home scams</h2>
+            <p class="intel-desc">Task-based remote listings promise unrealistic daily payouts for simple likes, product reviews, or package reshipping—often funneling victims into sunk-cost deposit traps.</p>
+          </div>
+          <div class="intel-meta-col">
+            <div class="intel-subblock">
+              <h3>WARNING SIGNS</h3>
+              <ul>
+                <li>High daily earnings promised for 1–2 hours with zero experience</li>
+                <li>Escalating "tier upgrades" requiring personal crypto deposits</li>
+              </ul>
+            </div>
+            <div class="intel-subblock">
+              <h3>PREVENTION</h3>
+              <p>Benchmark compensation against market rates and avoid jobs requiring personal funds to unlock commissions.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="intel-row intel-row-alt">
+          <div class="intel-index-col">
+            <span class="intel-num font-mono">06</span>
+            <svg class="intel-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M5 7H23V19H12L7 23V19H5V7Z" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M10 13H18" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="intel-main-col">
+            <h2 class="intel-title">Social engineering</h2>
+            <p class="intel-desc">Fraudsters isolate candidates inside encrypted chat platforms like Telegram or WhatsApp, building false rapport and coaching them to bypass bank fraud warnings.</p>
+          </div>
+          <div class="intel-meta-col">
+            <div class="intel-subblock">
+              <h3>WARNING SIGNS</h3>
+              <ul>
+                <li>Chat-only or text-only interviews conducted exclusively on messaging apps</li>
+                <li>Instructions to keep onboarding details confidential from banks</li>
+              </ul>
+            </div>
+            <div class="intel-subblock">
+              <h3>PREVENTION</h3>
+              <p>Keep hiring communication within verifiable corporate email and live video interviews.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="intel-row">
+          <div class="intel-index-col">
+            <span class="intel-num font-mono">07</span>
+            <svg class="intel-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M14 8.5V14L17.5 16.5" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="intel-main-col">
+            <h2 class="intel-title">Psychological pressure tactics</h2>
+            <p class="intel-desc">Artificial scarcity—such as "only 2 slots left" or "forfeit your offer within 24 hours"—suppresses critical thinking and forces premature financial or data commitments.</p>
+          </div>
+          <div class="intel-meta-col">
+            <div class="intel-subblock">
+              <h3>WARNING SIGNS</h3>
+              <ul>
+                <li>Strict countdown deadlines coupled with payment or ID demands</li>
+                <li>Threats that another candidate will immediately take your slot</li>
+              </ul>
+            </div>
+            <div class="intel-subblock">
+              <h3>PREVENTION</h3>
+              <p>Pause immediately whenever an interviewer pressures you to bypass verification due to urgency.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="intel-row intel-row-alt">
+          <div class="intel-index-col">
+            <span class="intel-num font-mono">08</span>
+            <svg class="intel-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M7 4H18L22 8V24H7V4Z" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M18 4V8H22" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M10.5 13H18.5M10.5 17H16" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="intel-main-col">
+            <h2 class="intel-title">Fake offer letters</h2>
+            <p class="intel-desc">Professionally formatted PDF offer letters bearing stolen corporate logos are issued without meaningful technical screening to lend legitimacy to subsequent fee requests.</p>
+          </div>
+          <div class="intel-meta-col">
+            <div class="intel-subblock">
+              <h3>WARNING SIGNS</h3>
+              <ul>
+                <li>Immediate offer letter issued without an interactive interview</li>
+                <li>Generic salutation, grammatical anomalies, or mismatched signatory contacts</li>
+              </ul>
+            </div>
+            <div class="intel-subblock">
+              <h3>PREVENTION</h3>
+              <p>Confirm any written offer directly with the organization's official HR department via an independently sourced phone number or domain.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: ABOUT & ARCHITECTURE
+         ========================================================= -->
+    <section id="view-about" class="page-view" aria-labelledby="about-heading" hidden>
+      <div class="page-intro">
+        <div class="page-intro-left">
+          <p class="eyebrow">DOCUMENTATION / ARCHITECTURE</p>
+          <h1 id="about-heading" class="hero-title">Designed to protect opportunity.</h1>
+          <p class="hero-subtitle">Transparent, explainable heuristic analysis built with a local-first security model.</p>
+        </div>
+      </div>
+
+      <hr class="section-rule">
+
+      <div class="about-grid">
+        <div class="about-block">
+          <p class="eyebrow">01 / PURPOSE</p>
+          <h2 class="about-subtitle">Why recruitment fraud matters</h2>
+          <p class="about-copy">
+            Job seekers frequently share resumes, home addresses, identity documents, and financial details under the assumption of legitimate hiring. Recruitment fraud exploits that trust—resulting in direct financial loss, identity theft, and account compromise. JobShield provides an immediate pre-response investigation workspace so candidates can inspect red flags before replying or clicking.
+          </p>
+        </div>
+
+        <div class="about-block">
+          <p class="eyebrow">02 / PRIVACY ARCHITECTURE</p>
+          <h2 class="about-subtitle">Local execution, zero telemetry</h2>
+          <p class="about-copy">
+            All evidence evaluation runs inside your local Flask engine using deterministic pattern and structural heuristics. JobShield never transmits job offer messages, email addresses, or URLs to third-party APIs, and never fetches or resolves submitted suspicious websites—eliminating SSRF and accidental malware exposure.
+          </p>
+        </div>
+      </div>
+
+      <!-- Monochrome System Architecture Diagram -->
+      <div class="architecture-section">
+        <p class="eyebrow">03 / SYSTEM PIPELINE</p>
+        <h2 class="about-subtitle">Investigation pipeline</h2>
+
+        <div class="arch-diagram" role="img" aria-label="Architecture pipeline: Evidence Submission to Input Validation to Seven Detection Modules to Weighted Risk Analysis to Investigation Report">
+          <div class="arch-node">
+            <span class="arch-step font-mono">01</span>
+            <span class="arch-label">Evidence Submission</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="arch-step font-mono">02</span>
+            <span class="arch-label">Input Validation</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="arch-step font-mono">03</span>
+            <span class="arch-label">Seven Detection Modules</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node">
+            <span class="arch-step font-mono">04</span>
+            <span class="arch-label">Weighted Risk Analysis</span>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-node arch-node-highlight">
+            <span class="arch-step font-mono">05</span>
+            <span class="arch-label">Investigation Report</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seven Detection Modules + Scoring -->
+      <div class="about-grid about-grid-bottom">
+        <div class="about-block">
+          <p class="eyebrow">04 / DETECTION ENGINE</p>
+          <h2 class="about-subtitle">Seven detection modules</h2>
+          <ol class="module-list">
+            <li><span class="font-mono mod-id">JS-MOD-01</span> <span>Upfront payment requests</span> <span class="font-mono mod-pts">+30</span></li>
+            <li><span class="font-mono mod-id">JS-MOD-02</span> <span>Suspicious hiring process</span> <span class="font-mono mod-pts">+20</span></li>
+            <li><span class="font-mono mod-id">JS-MOD-03</span> <span>Personal or mismatched recruiter email</span> <span class="font-mono mod-pts">+10–15</span></li>
+            <li><span class="font-mono mod-id">JS-MOD-04</span> <span>Suspicious income promises</span> <span class="font-mono mod-pts">+15</span></li>
+            <li><span class="font-mono mod-id">JS-MOD-05</span> <span>Urgency and pressure tactics</span> <span class="font-mono mod-pts">+15</span></li>
+            <li><span class="font-mono mod-id">JS-MOD-06</span> <span>Sensitive information requests</span> <span class="font-mono mod-pts">+30</span></li>
+            <li><span class="font-mono mod-id">JS-MOD-07</span> <span>Suspicious website URLs (lexical only)</span> <span class="font-mono mod-pts">+15–25</span></li>
+          </ol>
+        </div>
+
+        <div class="about-block">
+          <p class="eyebrow">05 / SCORING & LIMITATIONS</p>
+          <h2 class="about-subtitle">Weighted risk methodology</h2>
+          <p class="about-copy">
+            Each triggered module contributes weighted risk points toward a raw total, capped at 100 for standardized classification. Every finding includes its exact matched evidence so analysts can verify why a score was assigned.
+          </p>
+          <div class="threshold-table font-mono">
+            <div class="threshold-row"><span>00 — 29</span><span class="risk-text-low">LOW RISK</span></div>
+            <div class="threshold-row"><span>30 — 59</span><span class="risk-text-medium">SUSPICIOUS</span></div>
+            <div class="threshold-row"><span>60 — 100</span><span class="risk-text-high">HIGH RISK</span></div>
+          </div>
+          <p class="about-copy about-limit">
+            <strong>Scope & limitations:</strong> Heuristic detection identifies linguistic and structural fraud patterns but does not perform live corporate registry lookups, WHOIS checks, or employer background verification. Always confirm offers directly through official company channels.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-wordmark">jobshield.</span>
+        <span class="footer-meta font-mono">LOCAL HEURISTIC RECRUITMENT FRAUD ANALYSIS</span>
+      </div>
+      <div class="footer-right font-mono">
+        <span id="footer-session-status">GUEST SESSION · BROWSER STORAGE</span>
+        <span aria-hidden="true">·</span>
+        <span>OFFLINE READY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Analyst Login / Register Modal -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="auth-modal-surface">
+      <div class="auth-modal-header">
+        <div>
+          <p class="eyebrow">ACCESS / ANALYST AUTHENTICATION</p>
+          <h2 id="auth-modal-title" class="auth-modal-title">Sign in to JobShield</h2>
+        </div>
+        <button type="button" class="auth-close-btn" id="auth-close-btn" aria-label="Close authentication modal">✕</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" role="tab" class="auth-tab is-active" id="tab-login" aria-selected="true" aria-controls="panel-login">Sign in</button>
+        <button type="button" role="tab" class="auth-tab" id="tab-register" aria-selected="false" aria-controls="panel-register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <div class="field-group">
+          <label for="login-email" class="field-label">Email address</label>
+          <input type="email" id="login-email" class="field-input" placeholder="analyst@organization.com" autocomplete="email" required>
+        </div>
+        <div class="field-group">
+          <label for="login-password" class="field-label">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" class="field-input" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle-btn font-mono" data-toggle-target="login-password">SHOW</button>
+          </div>
+        </div>
+        <div class="form-error-banner" id="login-error" role="alert" hidden></div>
+        <button type="submit" class="btn-primary auth-submit-btn" id="login-submit-btn">
+          <span>Sign in</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="tab-register" hidden novalidate>
+        <div class="field-group">
+          <label for="register-name" class="field-label">Full name</label>
+          <input type="text" id="register-name" class="field-input" placeholder="e.g. Priya Nair" maxlength="120" autocomplete="name" required>
+        </div>
+        <div class="field-group">
+          <label for="register-email" class="field-label">Email address</label>
+          <input type="email" id="register-email" class="field-input" placeholder="analyst@organization.com" maxlength="254" autocomplete="email" required>
+        </div>
+        <div class="field-group">
+          <label for="register-org" class="field-label">Organization <span class="label-optional">(optional)</span></label>
+          <input type="text" id="register-org" class="field-input" placeholder="e.g. Security Operations" maxlength="160" autocomplete="organization">
+        </div>
+        <div class="field-group">
+          <label for="register-password" class="field-label">Password <span class="label-optional">(min 8 chars)</span></label>
+          <div class="password-wrap">
+            <input type="password" id="register-password" class="field-input" placeholder="Create a strong password" minlength="8" maxlength="128" autocomplete="new-password" required>
+            <button type="button" class="password-toggle-btn font-mono" data-toggle-target="register-password">SHOW</button>
+          </div>
+        </div>
+        <div class="form-error-banner" id="register-error" role="alert" hidden></div>
+        <button type="submit" class="btn-primary auth-submit-btn" id="register-submit-btn">
+          <span>Create account</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="auth-privacy-footnote">
+        Accounts are stored locally in SQLite with hashed credentials. Non-sensitive case summaries sync to your account; raw offer text and recruiter emails are never persisted.
+      </p>
+    </div>
+  </div>
+
+  <!-- Investigation Summary Modal (for Investigations Register) -->
+  <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-surface">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow eyebrow-dark">CASE SUMMARY</p>
+          <h2 id="modal-title" class="modal-title font-mono">JS—0000</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close summary">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="report-action-btn" id="modal-download-btn">Download summary</button>
+        <button type="button" class="report-action-btn" id="modal-dismiss-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/verification.js') }}"></script>
+</body>
+</html>
